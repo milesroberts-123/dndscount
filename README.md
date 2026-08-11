@@ -1,12 +1,14 @@
 # Purpose
-This script will perform pairwise comparisons of all sequences in a fasta file to calculate dN/dS, Nd (also called Dn), and Sd (also called Ds). dN/dS is a common statistic for measuring the stregth of direction on protein sequences.
+This script will perform pairwise comparisons of all sequences in a fasta file to calculate dN/dS, Nd (also called Dn), and Sd (also called Ds). dN/dS is a common statistic for measuring the strength of direction on protein sequences.
 
 # Quick start
 Download this repository. Install python3 along with the Biopython and numpy modules.
 
 The general usage for this code is:
 
-`python3 dnds.py <fasta> <pair/sing>`
+`python3 dnds.py <fasta> <pair|sing>`
+
+Run `python3 dnds.py --help` for usage details.
 
 ## Sequence pair analysis mode
 
@@ -60,8 +62,6 @@ See the data folder for some simplified example inputs.
 
 Don't know how to generate input files that meet these criteria? See below
 
-## Single sequence analysis mode
-
 # Ideas for how to get input files
 * Apply orthofinder to a folder containing protein sequences from two or more species
 * Align sequences within each orthogroup of interest (usually the single-copy orthogroups) using MAFFT or a similar alignment tool
@@ -77,9 +77,9 @@ reference - the name of the "reference" sequence in the dN/dS calculation (it sh
 
 sample - the name of the "sample" sequence in the dN/dS calculation 
 
-N - number of nonsynonymous sites in the reference sequence
+N - number of nonsynonymous sites, averaged across both sequences
 
-S - number of synonymous sites in the reference sequence
+S - number of synonymous sites, averaged across both sequences
 
 Nd - number of nonsynonymous differences between reference and sample
 
@@ -96,7 +96,7 @@ dS - the number of synonymous differences per synonymous site (i.e. the synonymo
 dNdS - dN/dS (the ratio of the nonsynonymous and synonymous substitution rates)
 
 Notes on output:
-* N + S gives the total length of the reference sequence
+* N + S gives the total length of the sequences
 * Nd + Sd gives the total number of differences between reference and sample
 * pN and pS do not refer to the numbers of polymorphisms segregating in a population (although the notation is the same)
 

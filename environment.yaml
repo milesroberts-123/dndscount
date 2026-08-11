@@ -1,0 +1,39 @@
+name: biopython
+channels:
+  - conda-forge
+dependencies:
+  - _openmp_mutex=4.5=20_gnu
+  - biopython=1.88=py314h5bd0f2a_0
+  - bzip2=1.0.8=hda65f42_10
+  - ca-certificates=2026.7.22=hbd8a1cb_0
+  - click=8.4.2=pyhc90fa1f_0
+  - icu=78.3=h54a6638_2
+  - ld_impl_linux-64=2.46.1=default_hbd61a6d_102
+  - libblas=3.11.0=9_h4a7cf45_openblas
+  - libcblas=3.11.0=9_h0358290_openblas
+  - libexpat=2.8.1=hecca717_1
+  - libffi=3.5.2=h3435931_0
+  - libgcc=16.1.0=ha9f2e26_1
+  - libgfortran=16.1.0=h69a702a_1
+  - libgfortran5=16.1.0=h79bb938_1
+  - libgomp=16.1.0=he0feb66_1
+  - liblapack=3.11.0=9_h47877c9_openblas
+  - liblzma=5.8.3=hb03c661_1
+  - libmpdec=4.0.0=hb03c661_1
+  - libopenblas=0.3.34=pthreads_h94d23a6_0
+  - libsqlite=3.53.4=hf4e2dac_0
+  - libstdcxx=16.1.0=h934c35e_1
+  - libuuid=2.42.2=h5347b49_0
+  - libzlib=1.3.2=h25fd6f3_3
+  - ncurses=6.6=hdb14827_1
+  - numpy=2.5.2=py314h2b28147_0
+  - openssl=3.6.3=h35e630c_1
+  - pip=26.2.1=pyh145f28c_0
+  - python=3.14.6=habeac84_101_cp314
+  - python_abi=3.14=8_cp314
+  - readline=8.3=h853b02a_0
+  - tk=8.6.13=noxft_hd70dff1_3
+  - tzdata=2026c=h151e31d_0
+  - zstd=1.5.7=hb78ec9c_6
+
+prefix: "/home/miles/miniforge3/envs/biopython"
