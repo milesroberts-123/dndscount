@@ -90,6 +90,21 @@ def codonDistance(codon1, codon2):
         return list(np.sum(subCounts, axis=0)/6)
 
 
+def remove_gaps(seq1, seq2):
+    """Remove columns where either sequence has a gap. Raise if length not a multiple of 3."""
+    cleaned1 = []
+    cleaned2 = []
+    for a, b in zip(str(seq1), str(seq2)):
+        if a != "-" and b != "-":
+            cleaned1.append(a)
+            cleaned2.append(b)
+    if len(cleaned1) % 3 != 0:
+        raise click.ClickException(
+            f"After removing gaps, sequence length ({len(cleaned1)}) is not a multiple of 3."
+        )
+    return "".join(cleaned1), "".join(cleaned2)
+
+
 def pair_analysis(records):
     """Print dN/dS for all pairs of sequences."""
     recNum = len(records)
@@ -98,8 +113,7 @@ def pair_analysis(records):
         for k in range(j+1, recNum):
             refRecord = records[j]
             samRecord = records[k]
-            refSeq = refRecord.seq
-            samSeq = samRecord.seq
+            refSeq, samSeq = remove_gaps(refRecord.seq, samRecord.seq)
             refName = refRecord.name
             samName = samRecord.name
             codonCount = len(refSeq)/3
